@@ -1,3 +1,23 @@
+# PS5-voorraadscanners
+
+| Scanner | Status | Bestanden |
+|---|---|---|
+| **Coolblue België**, elke PS5 onder €900 | actief sinds 24-12-2026 | `coolblue.py`, `.github/workflows/coolblue.yml` |
+| playstation.com België | gestopt op 3-12-2026 | `monitor.py`, `.github/workflows/check.yml` |
+
+## Coolblue-scanner
+- Kijkt elke minuut naar de PS5-pagina van Coolblue (laagste prijs eerst): alle modellen en bundels,
+  nieuw en Tweedekans. Eén aanvraag per minuut, met een eerlijke naam (geen nagebootste browser).
+- Melding via ntfy bij: te koop onder €900, goedkoper geworden, weer weg. Niet dubbel: wat al gemeld is,
+  wordt tussen runs onthouden (GitHub-cache).
+- Mislukt een melding, dan probeert hij het de volgende minuut opnieuw.
+- Pagina 5 min onleesbaar: waarschuwing. Eén keer per dag een stille melding "draait nog".
+- Prijsgrens en einddatum: `MAX_PRIJS` en `EINDDATUM` (31-01-2027) in `coolblue.yml`.
+- Stoppen: Actions → *Coolblue PS5-scanner* → ⋯ → *Disable workflow*, en daarna de lopende run annuleren.
+- Testen zonder internet: `python3 -m unittest test_coolblue`.
+
+---
+
 # PS5 voorraad-alert (playstation.com België)
 
 Controleert om de paar minuten, 24/7, of deze producten op de PlayStation Direct-shop
